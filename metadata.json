@@ -1,0 +1,6 @@
+{
+  "name": "شمارش‌گر — انبارگردانی لایو",
+  "description": "نرم‌افزار انبارگردانی زنده با ایمپورت و اکسپورت اکسل، اسکنر موبایل PWA، اتصال با کد QR، ثبت بارکدهای شناسایی‌نشده و تاریخچه کامل تغییرات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
