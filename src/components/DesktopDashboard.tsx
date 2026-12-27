@@ -23,6 +23,7 @@ import {
   Download,
   BarChart3,
   ClipboardCheck,
+  BookOpen,
 } from 'lucide-react';
 import type {
   InventoryItem,
@@ -48,12 +49,13 @@ import { AuditTrailPanel } from './AuditTrailPanel';
 import { ClosingWorkflowPanel } from './ClosingWorkflowPanel';
 import { EditItemModal } from './EditItemModal';
 import { ExcelPanel } from './ExcelPanel';
+import { GuidePanel } from './GuidePanel';
 import { PWAInstallButton } from './PWAInstallButton';
 import { QRPairingPanel } from './QRPairingPanel';
 import { ReportsPanel } from './ReportsPanel';
 import { UnknownItemsPanel } from './UnknownItemsPanel';
 
-type NavTab = 'live' | 'unknown' | 'reports' | 'closing' | 'excel' | 'audit' | 'qr';
+type NavTab = 'live' | 'unknown' | 'reports' | 'closing' | 'excel' | 'audit' | 'qr' | 'guide';
 type ItemFilter = 'all' | 'counted' | 'uncounted' | 'variance' | 'matched';
 
 interface DesktopDashboardProps {
@@ -315,6 +317,7 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
     { id: 'excel', label: 'ایمپورت و خروجی اکسل', icon: <FileSpreadsheet className="w-4 h-4 shrink-0" /> },
     { id: 'audit', label: 'تاریخچه تغییرات', icon: <History className="w-4 h-4 shrink-0" /> },
     { id: 'qr', label: 'اتصال موبایل (QR)', icon: <QrCode className="w-4 h-4 shrink-0" /> },
+    { id: 'guide', label: 'آموزش و راهنما', icon: <BookOpen className="w-4 h-4 shrink-0" /> },
   ];
 
   const filterTabs: Array<{ id: ItemFilter; label: string }> = [
@@ -582,20 +585,36 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
             <div className="bg-rose-50 border border-rose-200 rounded-xl p-6 text-sm text-rose-800">
               {error}
             </div>
+          ) : nav === 'guide' ? (
+            <GuidePanel
+              onNavigate={(t) => setNav(t)}
+              onOpenNewSession={() => setShowNewSession(true)}
+              onOpenMobileMode={session ? () => onOpenMobileMode(session.id) : undefined}
+            />
           ) : !session ? (
             <div className="bg-white border border-slate-200 rounded-xl py-16 px-6 text-center">
               <h2 className="text-lg font-bold text-slate-900">اولین پرونده انبارگردانی را بسازید</h2>
               <p className="text-sm text-slate-500 mt-1.5 max-w-md mx-auto">
                 پس از ایجاد پرونده، لیست کالاها را از فایل اکسل ایمپورت کنید و با اسکن کد QR شروع به شمارش زنده با موبایل نمایید.
               </p>
-              <button
-                type="button"
-                onClick={() => setShowNewSession(true)}
-                className="mt-5 h-10 px-5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 inline-flex items-center gap-2 cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>ایجاد پرونده جدید</span>
-              </button>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setShowNewSession(true)}
+                  className="h-10 px-5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>ایجاد پرونده جدید</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNav('guide')}
+                  className="h-10 px-4 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>مشاهده آموزش</span>
+                </button>
+              </div>
             </div>
           ) : nav === 'live' ? (
             <>
